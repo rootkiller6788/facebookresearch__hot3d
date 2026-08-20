@@ -87,7 +87,11 @@ def main():
         all_data_groups_list.remove("mps_slam_summary")
 
     # If sequence_names is specified as "all", retrieve all sequences from the CDN file
-    if len(args.sequence_names) == 1 and "all" in args.sequence_names:
+    if (
+        args.sequence_names is not None
+        and len(args.sequence_names) == 1
+        and "all" in args.sequence_names
+    ):
         args.sequence_names = load_sequences_list_from_cdn(args.cdn_file)
 
     # If data_types are not specified, ask the user to specify one
